@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mogen-mcp"
+version = "0.1.0"
+description = "Python MCP client for the MoGen procedural 3D model generator"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Jake Cattrall", email = "krazyjakee@gmail.com" }]
+requires-python = ">=3.10"
+keywords = ["mcp", "mogen", "3d", "gltf", "procedural", "llm"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+dependencies = [
+    "mcp>=1.2.0",
+    "anyio>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+mogen-mcp = "mogen_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/krazyjakee/mogen-mcp"
+Repository = "https://github.com/krazyjakee/mogen-mcp"
+Issues = "https://github.com/krazyjakee/mogen-mcp/issues"
+"MoGen" = "https://github.com/krazyjakee/MoGen"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mogen_mcp"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
