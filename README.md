@@ -1,5 +1,15 @@
 # mogen-mcp
 
+**We’ve retired mogen-mcp along with [MoGen](https://github.com/krazyjakee/MoGen#why-we-retired-mogen).**
+
+We built MoGen to simplify 3D models so LLMs could describe them in a
+compact language. We were solving the wrong problem. LLMs can now write
+Python scripts that create detailed models directly in Blender with ease.
+
+Thank you to everyone who tried mogen-mcp, helped out, and shared feedback along the way.
+
+## Overview
+
 Python MCP client for [MoGen](https://github.com/krazyjakee/MoGen), the
 procedural 3D model generator. Spawns `mogen mcp` over stdio and gives
 every tool a typed Python method.
@@ -64,7 +74,7 @@ repo at [`crates/mogen/src/commands/mcp.rs`](https://github.com/krazyjakee/MoGen
 | `textures(input, ...)` | Generate PBR textures. |
 | `update(*, yes=False, check=False, force=False)` | Self-update the mogen binary. |
 | `bench(*, prompts=None, ...)` | Run a prompt suite through `generate`. |
-| `moghub_whoami` / `moghub_discover` / `moghub_info` / `moghub_download` / `moghub_comments` / `moghub_comment` / `moghub_like` / `moghub_unlike` / `moghub_notifications` / `moghub_publish` | MoGHub browse + publish. |
+| `moghub_whoami` / `moghub_discover` / `moghub_info` / `moghub_download` / `moghub_comments` / `moghub_comment` / `moghub_like` / `moghub_unlike` / `moghub_notifications` / `moghub_publish` | Legacy MoGHub tools. The public service is retired. |
 
 Every method returns a `ToolCallResult`:
 
